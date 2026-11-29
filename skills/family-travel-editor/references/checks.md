@@ -2,6 +2,8 @@
 
 Identify the exact export, SHA-256, duration and reviewed coverage. Inspect selected action and transitions in motion, not just contact sheets. Check all visible layers for repeated source ranges and repeated story content; a numerical duplicate detector cannot decide narrative necessity.
 
+When two edited shots might reuse footage, record both timeline ranges and compare their source in/out points, including nested clips. A punch-in can hide an overlap in a thumbnail search. Align a distinctive landmark across several frames of the suspected overlap and check whether the subject and camera follow the same motion. Inspect the full shot around each match. Keep a deliberate reprise when it earns its place. If replacing one occurrence, protect the dialogue or musical cue that motivated the other.
+
 For speech, compare source and exported boundaries with surrounding context. Independent ASR families can reveal disagreement; variants within one family are not independent evidence. Empty ASR does not prove absence of speech or vocals. VAD detects activity, not a complete thought. Keep quiet answers and meaningful reactions.
 
 Measure complete output decoding, loudness, peaks, channel configuration and mono compatibility where available. Investigate music entry/exit, new narration, discontinuities and source-to-output sync. Set delivery targets for the film; do not reuse another family's numeric target as a universal standard. `project.py measure` logs decoding, black/freeze detection and loudnorm measurements; stereo correlation and speech completeness need separate checks.
