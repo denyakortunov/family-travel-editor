@@ -1,5 +1,9 @@
 # Release notes
 
+## v0.4.1 — checking the picture after a revision
+
+[What’s New](whats-new-v0.4.1.md) covers cropped repeats, ripple trims and titles flagged by text recognition.
+
 ## v0.4.0 — continuity, colour and reliable revisions
 
 [What’s New](whats-new-v0.4.0.md): rendered transitions, sound joins, whole-film structure, colour and stabilization checks, purposeful titles/maps, voiceover preparation and safer project verification.

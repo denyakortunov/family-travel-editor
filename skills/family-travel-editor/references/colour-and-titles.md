@@ -14,4 +14,6 @@ Check whether the story needs the title, whether place/time are supported, and w
 
 Review each changed title in the exported scene for wording, spelling, language, appearance time, face overlap, contrast, animation and reading time. Use the film's approved visual style; do not turn one family's preference for sparse titles into a universal ban.
 
+If text recognition flags a title, check the exact wording in the editor and replay the exported title at the intended viewing size. Recheck the lettering against the background as it moves. A crop from a full-resolution frame can reveal whether a thin letter disappears against scenery or the detector lost detail in a proxy. Use the visible problem and the filmmaker’s approved design to decide whether the title needs a change.
+
 Treat a route map as part of the trip's chronology. Place departure and arrival cues against the actual journey, and avoid announcing arrival then returning to unexplained en-route footage. Check route and place labels against sources, keep the moving route readable, and carry any arrival sound with the map when moving it. Map style and geographic detail follow the brief; invented geography is not a design shortcut.

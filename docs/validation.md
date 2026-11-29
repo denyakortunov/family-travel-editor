@@ -1,5 +1,11 @@
 # Validation coverage
 
+## v0.4.1 — 29 November 2026
+
+The local suite passed 26 tests, including archive extraction, isolated installation and preservation of an existing workspace. Two rendering tests skipped locally because the FFmpeg/ffprobe pair was unavailable. The skill validator and installation self-check passed. The [release workflow](https://github.com/denyakortunov/family-travel-editor/actions/workflows/check.yml) runs both media tests with FFmpeg on Python 3.9 and 3.12 before publishing.
+
+The review guidance draws on an export in which a crop concealed reused source frames, a ripple trim that shifted later chapters, and a title whose approved design survived an OCR warning. The package adds instructions for those decisions. Automated detection, native rendering and perceptual review still depend on the tools available in the film workspace.
+
 ## v0.4.0 — 17 November 2026
 
 Local macOS/Python 3.9.6 suite: 28 tests ran, 26 passed and 2 media tests explicitly skipped because FFmpeg/ffprobe were unavailable. The source/plugin archive extraction, checksums, isolated installation, workspace preservation and release guards passed. The skill validator, installation self-check, Python compilation and changed-file relative-link checks passed. Helper code and workspace schemas are unchanged.

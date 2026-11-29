@@ -10,4 +10,6 @@ Automixing may regroup tracks and change transitions or track/bus automation. Ma
 
 Compare the actual exports outside authorized changes with aligned time ranges. Matching PCM hashes/samples can prove audio identity; otherwise explain differences with appropriate codec tolerance. Check affected seams and adjacent context in playback. A present effect may still be inaudible beneath music: assess the requested result at comparable playback loudness.
 
+For a ripple trim, split the comparison at the edit. Before it, compare the same timeline positions. After it, pair frames and audio using the exact shift at the timeline frame rate. Check chapter markers against their new scene starts. If the export reuses encoded media, compare aligned packet payloads over protected ranges and record the coverage. For re-encoded material, compare decoded pictures and each audio channel at aligned positions. Listen across the new seam. Report any sampled intervals and distinguish evidence for the stereo master from checks on individual tracks.
+
 Save expected versus observed differences and the export hash. The bundled preview test checks a simple picture trim; it is not an automated all-track preservation system. Adapt inspection to the editor and state exactly what could be verified.
