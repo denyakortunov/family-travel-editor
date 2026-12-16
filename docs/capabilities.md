@@ -6,7 +6,8 @@ Family Travel Editor is an **AI agent skill**, not a standalone editor or an AI 
 |---|---|---|
 | Read instructions and plan from your description | Instructions and planning templates | Agent can read the chosen skill/workspace files |
 | List footage, hash it and read metadata | Local Python catalogue; ffprobe adds metadata | Source folder readable; check included, skipped, failed and unavailable counts |
-| Understand moving images | No video-understanding model bundled | Which viewing tool works, what ranges it actually inspected |
+| Review a shot or chapter with sound | [Timecoded review procedure](../skills/family-travel-editor/references/video-review.md) for GPT-6.3 Astra in Codex where enabled, or another capable viewer | Check frames and audio actually returned, sampling gaps and permission to process the selected material. No model bundled |
+| Prepare a short review copy | [Local excerpt helper](../skills/family-travel-editor/references/setup.md#make-a-review-clip) with context and source-time notes | FFmpeg and ffprobe, first video and optional first audio, approximate timing only |
 | Listen or transcribe speech | No speech/audio model bundled | Available tool, language coverage and actual reviewed intervals; transcript is not listening |
 | Produce a scene plan and revision record | Narrative template and review procedure | Facts, memories, assumptions and unviewed footage remain distinct |
 | Render the supplied technical shot plan | FFmpeg silent video preview | ffmpeg/ffprobe available; supported plan/source constraints pass |
@@ -22,7 +23,7 @@ Family Travel Editor is an **AI agent skill**, not a standalone editor or an AI 
 | Prepare a voiceover recording packet | [Voiceover workflow](../skills/family-travel-editor/references/voiceover.md) | Confirmed memories, approved wording and working local recording path; no recording tool bundled |
 | Publish or read photos/email | Optional workflow choices | Separate tools/access and user authorization; no accounts bundled |
 
-The [real-footage exercise](../examples/grand-canyon-sunset/README.md) now demonstrates the silent picture route end to end, including a revision and saved continuation. It does not expand the native-editor or audio capabilities above.
+The [train example](../examples/train-arrival/README.md) documents a sampled picture review with 12 seconds of audio in Codex. The [Grand Canyon exercise](../examples/grand-canyon-sunset/README.md) now demonstrates the silent picture route end to end, including a revision and saved continuation. It does not expand the native-editor or audio capabilities above.
 
 ## Installation is a separate check
 

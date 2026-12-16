@@ -1,5 +1,16 @@
 # Validation coverage
 
+## v0.5.0 — 16 December 2026
+
+| Check | Result and limits |
+|---|---|
+| [Train shot](../examples/train-arrival/README.md) | Codex Video Understanding returned 13 overview samples across a 12.012 s clip and audio for 0–12 s over two pages. We revisited the first horn and engine reveal at 5 and 4 fps respectively. The editorial suggestion uses approximate times. The subject was known in advance. |
+| Short review copy | For a 5–7 s target with one second of context on both sides, the helper produced 4.004 s of H.264 picture and 4 s of AAC sound. We checked the copy in Codex and heard the horn and bell. The original stayed unchanged. |
+| Missing sound | The same viewer returned frames and reported no audio stream for 0–2 s of the silent [Grand Canyon v2](../examples/grand-canyon-sunset/previews/v2.mp4). The local excerpt test also kept the file video-only. |
+| Local checks | All 33 tests passed on macOS with Python 3.9.6, FFmpeg 7.1 and ffprobe 4.4.1. These cover both packages, installation, update backups, media rendering, excerpt boundaries and refusal to overwrite. The skill validator and self-test passed. |
+
+The viewing exercise tests the available tools on one public example. It does not benchmark model versions, validate frame-accurate sync, certify other clients or test a native editor. The [release workflow](https://github.com/denyakortunov/family-travel-editor/actions/workflows/check.yml) runs the automated suite on Python 3.9 and 3.12.
+
 ## v0.4.1 — 29 November 2026
 
 The local suite passed 26 tests, including archive extraction, isolated installation and preservation of an existing workspace. Two rendering tests skipped locally because the FFmpeg/ffprobe pair was unavailable. The skill validator and installation self-check passed. The [release workflow](https://github.com/denyakortunov/family-travel-editor/actions/workflows/check.yml) runs both media tests with FFmpeg on Python 3.9 and 3.12 before publishing.

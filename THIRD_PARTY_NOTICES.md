@@ -10,6 +10,10 @@ The current drives-to-films cover is original AI-generated illustrative artwork 
 
 The restored vertical workflow diagrams reuse the earlier AI-generated device illustrations, with revised framing and layout; those are illustrative, not application screenshots. Historical diagrams retain their original artwork. Document icons reuse source assets in `docs/icons/`. The photographic concept cover from v0.3.3 has been removed from the current package; earlier release archives retain their original contents.
 
+## Train arrival with location sound
+
+The [train example](examples/train-arrival/README.md) is a trimmed and transcoded excerpt of [Cuyahoga Valley B-Roll (2021)](https://www.nps.gov/media/video/view.htm?id=EEB43DB9-65E3-488D-A07B-97CCA756C7DC), credited to NPS. The source page identifies unmarked NPS material as public domain. This excerpt retains the scene audio. It is separate from the project's MIT-licensed work. No NPS endorsement is implied.
+
 ## Grand Canyon real-footage exercise
 
 The derivative clips and preview frames in examples/grand-canyon-sunset come from two public-domain NPS b-roll videos credited to NPS Video: Blum, Wells, and Wang. They are not original MIT-licensed camera footage by this project's author. See that example's sources.json and README for the official source pages, download identities and transformations. NPS prohibits implying endorsement; this independent project is not endorsed by NPS. Original source audio is omitted from the picture-only exercise copies and previews.

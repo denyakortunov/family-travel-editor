@@ -23,7 +23,7 @@ The new illustrations use physical metaphors from the film. They are AI-generate
 
 *Match a moment to its place before deciding where it belongs in the story.*
 
-Start with camera and drone originals. Catalogue paths, duration, frame rate and available dates, then inspect the picture and sound. A file inventory does not establish viewing coverage. Transcripts help locate speech; the action and its meaning need their own review.
+Start with camera and drone originals. Catalogue paths, duration, frame rate and available dates. Then watch the promising stretches with sound. In the [train example](../examples/train-arrival/README.md), the horn gives the shot a reason to start several seconds before the engine comes clearly into view. A speech transcript would miss that cue.
 
 Use **Apple Photos** for a specific purpose: GPS, dates and neighboring pictures can identify a location or put a sequence in context. Use **selected email messages** for another: hotel reservations, tickets and transfer arrangements can reconstruct the intended route. Keep these sources separate from what the video shows and what the author remembers. A camera clock can be wrong, and a reservation can go unused.
 
@@ -65,6 +65,8 @@ The **story plan is portable; native editing is tool-specific**. With iMovie or 
 ![Hands mark one selected image for review beside a filmstrip whose surrounding scenes remain in place.](illustrations/revise-one-moment.png)
 
 *Revise the requested moment and check that the rest of the film is preserved.*
+
+First watch the actual export through the ending. What changed? Did a reply or gesture finish? Follow the [eight review questions](../skills/family-travel-editor/references/video-review.md#for-a-rough-cut-or-chapter) for a chapter, then revisit any suspect join in context. In Codex, GPT-6.3 Astra can inspect video and sound together when Video Understanding is available. Check precise timing in the editor.
 
 Review the exported version in **Dropbox Replay**, or use any system that keeps comments attached to a version and timecode. “Keep the whole answer” and “the aircraft sound disappeared” identify different problems; they should not become a generic instruction to shorten the scene.
 

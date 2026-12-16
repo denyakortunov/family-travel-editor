@@ -1,6 +1,6 @@
 # First run: make the next step visible
 
-Use this for installation, “what now?”, or a new filmmaker. Resume an existing film from its status instead of running setup again.
+For a direct request to review a clip, use [video review](video-review.md) immediately. Use this interview for installation, “what now?”, or a new film brief. Resume an existing film from its status instead of running setup again.
 
 ## Establish what is installed
 
@@ -42,7 +42,7 @@ If footage is not ready, provide the provisional brief, explain how to supply a 
 
 If footage is supplied, run `project.py doctor --task catalog --source SOURCE` to check folder access. Explain separately whether you can read files, run helpers, inspect moving images, listen/transcribe, and operate the chosen editor. Mark each capability as tested, unavailable or not yet checked; installed files alone do not establish any of them.
 
-For footage, create a separate workspace using `project.py init` only if it is new. Catalogue the selected media folder outside the originals. For a large trip, inventory the trip and choose one scene for detailed review; report what has actually been watched. Read the catalogue summary and failed/skipped entries. Exit code 2 means empty or partial results need attention; do not hide failed files or infer coverage from the included count. Build visual coverage before speech selection, then a scene plan with facts, source ranges, gaps and useful memory questions. Do not claim a finished scene from metadata alone.
+For footage, create a separate workspace using `project.py init` only if it is new. Catalogue the selected media folder outside the originals. For a large trip, inventory the trip and choose one scene for detailed review; report what has actually been watched. Read the catalogue summary and failed/skipped entries. Exit code 2 means empty or partial results need attention; do not hide failed files or infer coverage from the included count. Follow [video review with sound](video-review.md) to establish visual coverage before speech selection, then a scene plan with facts, source ranges, gaps and useful memory questions. Do not claim a finished scene from metadata alone.
 
 ## End the first step with something usable
 

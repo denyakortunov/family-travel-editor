@@ -1,109 +1,99 @@
 # Family Travel Editor
 
-**A free AI skill for Claude Code and Codex that helps you turn travel footage into a film.** Organize your clips, recover the story behind them and work through edits with your agent. Use it with your video editor; it is not a standalone editing app.
+**A free, open-source AI video editing skill for Codex and Claude Code.** Find the moments worth keeping in your travel footage, plan a family film and revise the cut in your own editor.
 
-[**Start with one scene**](#start-with-one-scene)
+[**Download v0.5.0 with sample footage**](https://github.com/denyakortunov/family-travel-editor/releases/download/v0.5.0/family-travel-editor-source-v0.5.0.zip) | [What's new](docs/whats-new-v0.5.0.md) | [Watch the 1:45 overview](#watch-how-it-works)
 
-[Watch the overview](#watch-how-it-works)
+## Start with one scene
 
-[What’s New in v0.4.1](docs/whats-new-v0.4.1.md)
+Unzip the download and open the `family-travel-editor` folder in your agent. Try the included [12-second train clip](examples/train-arrival/train.mp4). In Codex, select GPT-6.3 Astra with [Video Understanding](https://help.openai.com/en/articles/20001708-analyze-uploaded-videos-with-video-understanding) if available. Attach the clip if your app needs it.
 
-[Capabilities and limits](docs/capabilities.md)
+```text
+Read skills/family-travel-editor/SKILL.md.
+Review examples/train-arrival/train.mp4 with sound.
+Where would you start this shot, and why?
+Give approximate times and tell me what you could see and hear.
+Leave the files unchanged.
+```
 
-**Use Final Cut Pro on Mac:** assemble an editable timeline through FCPXML and an optional MCP connection, then continue in Final Cut. [Setup, tested operations and limits](skills/family-travel-editor/references/final-cut.md).
+**One possible answer** — Start near **00:01**. You hear a horn around **00:02**, while the engine is still hard to spot. By **00:06** it emerges from behind the sign. Cutting straight to the engine loses the few seconds when you’re looking for the train. [See the full review and source](examples/train-arrival/README.md).
 
-**Use CapCut Web:** assemble and revise an editable cloud timeline through the optional official plugin. [Setup, tested operations and export limits](skills/family-travel-editor/references/capcut.md).
+**Starting with your own trip?** Try this even if you haven’t picked an editor or your agent can’t play video.
+
+```text
+Read skills/family-travel-editor/SKILL.md and help me plan my first scene.
+Ask about my trip, my footage and what I want to remember.
+Save a short brief in my film workspace and suggest the next step.
+```
+
+The skill works inside your agent. You still use your own video editor. Video and audio access depend on your setup. Your agent may upload a clip for analysis. Check that before sharing family footage. [Installation, updates and troubleshooting](docs/getting-started.md)
+
+## Why I made this
+
+I film our trips with a DJI Osmo Pocket 3 and drones. A family film usually takes me 20–30 hours to edit, so some trips sit on a drive for years.
+
+One question changed how I looked at our mountain footage. Why had we gone there? We wanted a break from the heat in Singapore. That gave me three things to look for in the clips — sweaters, tea and a fireplace. Together, they could show why we went. [See how the memory becomes a scene plan](examples/memory-to-plan/README.md).
 
 ## Watch how it works
 
 <a href="https://www.youtube.com/watch?v=FP_AA2khgtM">
-  <img src="docs/video-overview.jpg" alt="Watch on YouTube: I film, AI edits - Family Travel Editor overview" width="360">
+  <img src="docs/video-overview.jpg" alt="Play the English overview of Family Travel Editor on YouTube" width="360">
 </a>
 
-[**&#9654; Watch on YouTube**](https://www.youtube.com/watch?v=FP_AA2khgtM). 1:45. English
+[Watch on YouTube](https://www.youtube.com/watch?v=FP_AA2khgtM) (1:45, English)
 
+## How it works
 
-## Start with one scene
+<a href="docs/workflow-technical-hd.png">
+<img src="docs/workflow-technical-hd.svg" alt="Five steps from a folder of clips to a film. Recover the trip, shape the story and record narration, assemble in your editor, review a cut, then approve and export." width="100%">
+</a>
 
-1. **[Download the v0.4.1 source ZIP](https://github.com/denyakortunov/family-travel-editor/releases/download/v0.4.1/family-travel-editor-source-v0.4.1.zip)** and unzip it. Open the extracted folder in your local AI agent.
-2. Ask: **“Read `skills/family-travel-editor/SKILL.md` and help me get started. Ask about my trip and footage, build a short brief and guide me to the next step.”**
-3. Answer in your own words. The agent asks about **your trip and footage, the kind of film you want, and any editor you already use**. “Suggest something” and “I haven’t chosen an editor” are valid answers. It saves the brief and proposes a first scene once it can inspect the material.
+[Explore the five steps](docs/from-footage-to-film.md) or [try a three-shot picture edit](examples/grand-canyon-sunset/README.md). The Grand Canyon example includes two silent cuts, 24 and 22 seconds long.
 
-Installation alone does not open a chat. Invoke `$family-travel-editor` or use the prompt above to start the guided brief; you do not need a finished scene idea. Python 3.9+ is needed for helper checks, not for answering the brief in chat. Inspecting picture and sound requires suitable tools; a file catalogue alone does not mean the footage has been watched.
+For a rough cut, ask where the story becomes hard to follow, which reaction ends early or whether the music covers a quiet reply. The [video review guide](skills/family-travel-editor/references/video-review.md) shows how to check those moments and compare versions. Save timecoded notes with the plan in your film workspace to resume in a new chat. Dropbox Replay is optional.
 
-[Installation, first prompt, returning tomorrow and troubleshooting](docs/getting-started.md)
+## Use your video editor
+
+| Editor | What you can do |
+|---|---|
+| [Final Cut Pro on Mac](skills/family-travel-editor/references/final-cut.md) | Assemble an editable timeline with FCPXML. An MCP connection is optional. |
+| [CapCut Web](skills/family-travel-editor/references/capcut.md) | Use the official plugin to assemble and revise a cloud draft, then finish the export in the Web editor. |
+| [DaVinci Resolve](skills/family-travel-editor/references/resolve.md) | Prepare experimental video-only XML. Native import, playback and export still need verification. |
+| [iMovie, Kdenlive or another editor](docs/manual-assembly.md) | Follow a shot list with source ranges, dialogue and sound cues. |
+
+[Compare capabilities and limits](docs/capabilities.md)
 
 <details>
 <summary>Install permanently in Codex or another compatible agent</summary>
 
-From the extracted repository root:
+From the extracted repository root, run
 
 ```sh
 python3 tools/install_skill.py --destination ~/.agents/skills
 ```
 
-Open a new chat and invoke `$family-travel-editor`, or use the absolute SKILL.md path printed by the installer. If you already use `~/.codex/skills`, update that location to avoid duplicate copies.
+Open a new chat and invoke `$family-travel-editor`, or use the SKILL.md path printed by the installer. If you use `~/.codex/skills`, [update that copy](docs/getting-started.md#6-update-or-undo-an-update) to avoid duplicates.
 
-Alternatively, use the optional [skills CLI](https://github.com/vercel-labs/skills) and choose your agent when prompted:
+Alternatively, use the [skills CLI](https://github.com/vercel-labs/skills) with Node.js and choose your agent when prompted.
 
 ```sh
-npx skills add https://github.com/denyakortunov/family-travel-editor/tree/v0.4.1/skills/family-travel-editor
+npx skills add https://github.com/denyakortunov/family-travel-editor/tree/v0.5.0/skills/family-travel-editor
 ```
 
-The CLI needs Node.js; the Python installer does not. See the [update and backup guide](docs/getting-started.md#6-update-or-undo-an-update).
+Keep the source ZIP for the examples. A skill-only installation omits them.
 
 </details>
-
-## How it works
-
-<a href="docs/workflow-technical-hd.png">
-<img src="docs/workflow-technical-hd.svg" alt="Five steps: recover the trip; find the story and record your voice; assemble in DaVinci Resolve, Final Cut Pro or CapCut depending on setup; review in your editor with optional Dropbox Replay; approve, export and publish." width="100%">
-</a>
-
-[Explore each step and a worked story example](docs/from-footage-to-film.md)
-
-Dropbox Replay is optional. Review in your editor or an AI preview when your connected tools support it, then give feedback with a version and timecode.
-
-Keep the scene plan, preferences and timecoded feedback in your film workspace. They give the next session a record of what was decided and what still needs work.
-
-The included helpers catalogue files, render **silent video previews** and prepare **video-only Resolve XML**. Full sound mixing, titles and direct editor control need separately available tools. The bundled Resolve import/playback/export route remains unvalidated. For other editors, use the [manual assembly plan](docs/manual-assembly.md) unless you have a tested integration.
-
-## Try a concrete example
-
-- **[Grand Canyon picture edit](examples/grand-canyon-sunset/README.md):** three real source clips become 24 seconds, then a bounded revision makes it 22 seconds. Clips and both silent previews are included in the source ZIP.
-- **[From memory to a scene plan](examples/memory-to-plan/README.md):** an author's answer becomes a provisional plan and a revision. This is a planning example without inspected footage or a finished film.
-- **[Synthetic trimming exercise](examples/story-to-cut/README.md):** exact source ranges and a two-second trim for checking helper behavior.
-
-## Why I made this
-
-I film our family trips on a DJI Osmo Pocket 3 and drones. Editing a film usually takes me 20–30 hours, so footage can sit untouched for years. I built this skill to give an agent a repeatable process and keep useful decisions between sessions. It still takes editorial work; time savings have not been measured.
-
-One useful question was why we went to the mountains. My answer: we wanted cooler weather than Singapore. That gives sweaters, tea and a fireplace a shared meaning. The next step is to find the actual shots that tell that story.
-
-<details>
-<summary>Tools and budget</summary>
 
 ### Tools and budget
 
-The skill and helper scripts are free and open source. Your agent, editor and optional services have their own costs. Use the tools you already have; a paid editor is not required to start planning.
+Planning in chat needs no paid editor. Your agent, editor and optional services have their own costs. Python 3.9+ runs the local helpers. FFmpeg and ffprobe can [prepare a short review clip with sound](skills/family-travel-editor/references/setup.md#make-a-review-clip) or render a separate [silent shot plan](examples/story-to-cut/README.md). Mixing, titles and direct editor control require suitable tools.
 
-- Python runs the local helpers. FFmpeg and ffprobe are needed for the optional silent preview.
-- Use your preferred editor. [Editor choices and integration limits](skills/family-travel-editor/references/editors.md) explain the supported routes.
-- Photos, selected travel records and licensed music libraries are optional. Your own answers can supply travel context.
-- For sound work, see [Fairlight mix checks](skills/family-travel-editor/references/fairlight.md), [music and sound timing](skills/family-travel-editor/references/scene-music.md) and the [optional Epidemic Sound guide](skills/family-travel-editor/references/epidemic-sound.md).
+For sound work, see [Fairlight mix checks](skills/family-travel-editor/references/fairlight.md), [music and sound timing](skills/family-travel-editor/references/scene-music.md) and the [optional Epidemic Sound guide](skills/family-travel-editor/references/epidemic-sound.md).
 
-</details>
+## Help and privacy
 
-## Data and help
+The Python helpers run locally. Your agent and connected services have their own data policies. Keep family footage, credentials and private travel records out of public issues.
 
-The bundled Python helpers run locally without network calls. Your agent and connected tools may send material to their providers according to your setup. Keep private footage, credentials and travel records out of public issues.
+[Report a problem](https://github.com/denyakortunov/family-travel-editor/issues/new/choose) with the version, agent, editor and step where you got stuck. See [contributing](CONTRIBUTING.md), [validation](docs/validation.md), the [roadmap](docs/roadmap.md) and [release history](docs/release-notes.md).
 
-[Tell us where you got stuck](https://github.com/denyakortunov/family-travel-editor/issues/new/choose), including the skill version, agent/editor and confusing step. [Contributing](CONTRIBUTING.md)
-
-[Validation](docs/validation.md)
-
-[Roadmap](docs/roadmap.md)
-
-[Release history](docs/release-notes.md).
-
-Original code and instructions: [MIT](LICENSE). [Third-party notices](THIRD_PARTY_NOTICES.md). Independent project by [Denis Kortunov](https://github.com/denyakortunov).
+An independent project by [Denis Kortunov](https://github.com/denyakortunov). Original code and instructions are [MIT licensed](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md).

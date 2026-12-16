@@ -1,14 +1,26 @@
 # Your first scene
 
-[Download v0.4.1](https://github.com/denyakortunov/family-travel-editor/releases/tag/v0.4.1) · [What's New](whats-new-v0.4.1.md) · [Full workflow](from-footage-to-film.md)
-
-This is a skill for a local AI agent, not a video-editing app. Installing it adds instructions and small helpers. It does not begin an edit, install Resolve, connect private accounts or download models. The helper programs need Python 3.9+ and an agent that can access your files. Text-only planning can begin without Python. ffprobe adds technical media metadata; rendering the optional silent test needs FFmpeg and ffprobe. Your agent has its own access and pricing.
+[Get the v0.5.0 source ZIP](https://github.com/denyakortunov/family-travel-editor/releases/download/v0.5.0/family-travel-editor-source-v0.5.0.zip) | [What's new](whats-new-v0.5.0.md) | [Full workflow](from-footage-to-film.md)
 
 ## 1. Pick one installation route
 
 ### Start here: source ZIP, no global installation needed
 
-Download **family-travel-editor-source-v0.4.1.zip** from the release and unzip it. Open the `family-travel-editor` folder in your local agent. The `README.md`, `tools/` and `skills/` folders should be visible. Ask it:
+Unzip the download and open the extracted `family-travel-editor` folder in Codex or Claude Code. It contains `README.md`, `examples/`, `tools/` and `skills/`. Choose either starting point below. Planning in chat works without Python or an editor. Local helpers use Python 3.9+. FFmpeg and ffprobe are optional media tools.
+
+**Review one clip.** In Codex, use [GPT-6.3 Astra with Video Understanding](https://help.openai.com/en/articles/20001708-analyze-uploaded-videos-with-video-understanding) where available. Attach the included video if your app needs it. Your agent may upload files for review, so try the public clip first.
+
+```text
+Read skills/family-travel-editor/SKILL.md.
+Review examples/train-arrival/train.mp4 with sound.
+Where would you start this shot, and why?
+Give approximate times and tell me what you could see and hear.
+Leave the files unchanged.
+```
+
+Expect a timecoded suggestion with a reason and any gaps in what the agent could inspect. [Compare with the worked example](../examples/train-arrival/README.md). The source ZIP includes this clip. A skill-only installation or plugin ZIP needs a separately supplied video. For a long file you can [prepare a smaller copy locally](../skills/family-travel-editor/references/setup.md#make-a-review-clip).
+
+**Plan your own trip film.** This route also works when the agent has no video access.
 
 > Read skills/family-travel-editor/SKILL.md and help me get started. Ask about my trip and footage, build a short brief and explain the next step. Do not edit any film yet.
 
@@ -39,7 +51,7 @@ Open a new chat in your film workspace and type `$family-travel-editor`. If it d
 From the project where you want to use it:
 
 ```sh
-npx skills add https://github.com/denyakortunov/family-travel-editor/tree/v0.4.1/skills/family-travel-editor
+npx skills add https://github.com/denyakortunov/family-travel-editor/tree/v0.5.0/skills/family-travel-editor
 ```
 
 Choose your agent when prompted. This pins the skill to this release; the short repository form follows current main. The [third-party CLI](https://github.com/vercel-labs/skills) supports several agents; its current documentation requires Node.js 22.20+. The skill itself needs no Node runtime. Use the Python route if you prefer no npm dependency. The entire skill folder is self-contained; repository-level `tools/` and examples are not runtime dependencies. See [what was tested](validation.md).
@@ -57,7 +69,7 @@ python3 scripts/project.py doctor --task plan
 python3 scripts/self_test.py
 ```
 
-Expect `plan: READY` and `PASS: family-travel-editor 0.4.1 installation check`. The check uses temporary fake metadata, validates templates and XML ranges, verifies overwrite refusal and leaves originals untouched. It uses no private media, network, editor or model. It does **not** prove playback, audio quality or editing ability.
+Expect `plan: READY` and `PASS: family-travel-editor 0.5.0 installation check`. The check uses temporary fake metadata, validates templates and XML ranges, verifies overwrite refusal and leaves originals untouched. It uses no private media, network, editor or model. It does **not** prove playback, audio quality or editing ability.
 
 For a separate real-render test, the source ZIP includes [color-bar fixtures and exact commands](../examples/first-scene/README.md): three shots total 12 seconds, then a middle-shot trim makes 10 seconds. Both are silent. This is a technical test, not a sample family film. For a recorded planning interaction without footage, use the [memory-to-plan session](../examples/memory-to-plan/README.md).
 
@@ -115,6 +127,7 @@ It prints the backup location in the sibling `skills-backups` directory. Re-run 
 
 | Symptom | What to do |
 |---|---|
+| The agent describes only metadata or cannot hear sound | Check the selected file and viewing tools. Attach the public example in a video-capable session, or continue planning and leave unverified ranges open. |
 | Nothing happens after installation | Expected: start a chat and invoke the skill with a scene request |
 | “Can't find scripts/project.py” | Use the absolute installed path printed by the installer; your film folder is not the skill folder |
 | Python missing | Install Python 3.9+ or use your existing interpreter; Windows may use `py -3` |
