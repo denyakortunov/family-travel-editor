@@ -1,6 +1,6 @@
 # Evidence and export checks
 
-Identify the exact export, SHA-256, duration and reviewed coverage. Inspect selected action and transitions in motion, not just contact sheets. Check all visible layers for repeated source ranges and repeated story content; a numerical duplicate detector cannot decide narrative necessity.
+Start with the [viewer’s pass](video-review.md) on the rendered file. Identify the exact export, SHA-256, duration and reviewed coverage. Inspect selected action and transitions in motion, not just contact sheets. Check all visible layers for repeated source ranges and repeated story content; a numerical duplicate detector cannot decide narrative necessity.
 
 When two edited shots might reuse footage, record both timeline ranges and compare their source in/out points, including nested clips. A punch-in can hide an overlap in a thumbnail search. Align a distinctive landmark across several frames of the suspected overlap and check whether the subject and camera follow the same motion. Inspect the full shot around each match. Keep a deliberate reprise when it earns its place. If replacing one occurrence, protect the dialogue or musical cue that motivated the other.
 
@@ -12,7 +12,7 @@ After automixing or replacing processed music, compare the real export with the 
 
 Prefer available local checks; no cloud reviewer is required. Whisper, GigaAM and Silero are optional speech tools, not bundled dependencies. Use audio models only for tasks they pass on controls: known silence, tone, speech, music, mixed speech/music and deliberately added clicks or clipping. A model that describes music well may still miss distortion or invent voices. Ask neutral questions, record versions/prompts and check findings against the signal. Do not repeat a failed tool without a concrete new reason.
 
-The originating project retired Gemini review on 29 October 2026. Historical diagrams do not require reconnecting it. This is not a universal prohibition for other filmmakers: follow their explicit service choices. If reliable acoustic analysis or direct listening is unavailable, record the specific unverified aspect. ASR and peaks do not close it; never invent PASS. Music-only vocal checks and full mixed-export checks answer different questions.
+Follow the filmmaker's service and privacy choices. If listening or reliable acoustic analysis is unavailable, name the unverified aspect. Leave it open even if speech recognition and peak checks succeeded. Music-only vocal checks and full mixed-export checks answer different questions.
 
 Inspect the full stereo master and the encoded delivery: L/R balance, correlation, mono sum, levels, quiet replies, transients and seams. Do not infer that a whole clip needs amplification from low integrated loudness over long pauses. Compare suspect processing with the source at matched loudness before moving sync. These checks require tools beyond the bundled measurement helper.
 

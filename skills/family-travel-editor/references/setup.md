@@ -21,6 +21,21 @@ python3 scripts/resolve_bridge.py probe
 Without connected Photos/Gmail, use a user-selected metadata export and questions. Without Replay, use a table of version + timecode + comment. Without audio models, use available measurements and human listening, with coverage disclosed. Cloud audio analysis requires the user's authorized service and material transfer; names in the diagram do not mean those services are bundled.
 
 
+## Make a review clip
+
+If the selected file already works in your viewer, use it directly. When the filmmaker wants a smaller copy, run this from the skill directory with Python 3.9+, FFmpeg with libx264/AAC and ffprobe.
+
+```sh
+python3 scripts/review_clip.py "/path/to/cut.mp4" --start 10 --end 14 --handles 2 --output "/path/to/workspace/arrival-review"
+```
+
+This requests seconds 8–16 of one local file. The target at source seconds 10–14 is roughly 2–6 in the copy. Use seconds from playback start, with the end excluded. Handles default to two seconds and stop at the file boundaries. Choose a **new folder** under an existing workspace. The command refuses an existing destination. Use `--ffmpeg` and `--ffprobe` for explicit executable paths.
+
+- `clip.mp4` contains the first moving picture stream and the first audio stream if present. A silent video without an audio stream stays video-only. Use a video with even frame dimensions. The helper does not combine multiple microphone tracks or burn in subtitles.
+- `review.json` records the requested window, approximate target offset, stream metadata, durations and hashes of both files. Hashing reads the entire source. Inspect the output streams and check the actual sound before drawing conclusions.
+
+The command stays local. A viewing service may upload the copy. Check the surrounding seconds for private material before sharing. Use [the review procedure](video-review.md) for notes. This H.264/AAC copy is for editorial context. Use the original for exact frames, sync, colour and final sound.
+
 ## Diagnose the task you need
 
 `doctor --task plan` checks the basic helper environment; `catalog` allows hashing without ffprobe; `preview` requires FFmpeg and ffprobe; `measure` requires FFmpeg. Use `--json` for machine-readable output. Missing required tools return exit code 2. `--task resolve` always reports NOT CHECKED and returns 2: binary discovery cannot establish a live connection or authorize touching an active project.

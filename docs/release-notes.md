@@ -1,5 +1,9 @@
 # Release notes
 
+## v0.5.0 — review video with sound
+
+[What's new](whats-new-v0.5.0.md) shows how to get a timecoded edit suggestion from one clip, review a chapter with GPT-6.3 Astra where available and prepare a local excerpt. [Try the train shot](../examples/train-arrival/README.md).
+
 ## v0.4.1 — checking the picture after a revision
 
 [What’s New](whats-new-v0.4.1.md) covers cropped repeats, ripple trims and titles flagged by text recognition.

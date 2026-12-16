@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "family-travel-editor",
-  "version": "0.4.1",
-  "description": "An AI agent skill for organizing travel footage, planning scenes and revising films in your preferred editor. Not a standalone video editor.",
+  "version": "0.5.0",
+  "description": "AI video editing skill for Codex and Claude Code. Review travel footage with sound, choose shots and plan cuts for family films in your own editor.",
   "author": {
     "name": "Denis Kortunov",
     "url": "https://github.com/denyakortunov"
@@ -18,15 +18,20 @@
     "family-films",
     "voiceover",
     "agent-skills",
-    "codex"
+    "codex",
+    "claude-code",
+    "video-understanding",
+    "video-analysis",
+    "final-cut-pro",
+    "capcut"
   ],
   "extensions": {
     "com.openai": {
       "requires_local_executor": true,
       "interface": {
         "displayName": "Family Travel Editor",
-        "shortDescription": "Plan travel films with your AI agent",
-        "longDescription": "An AI agent skill, not a standalone video editor. Organize footage, reconstruct context, plan scenes and work through timecoded feedback in your preferred editor. Includes local catalogue helpers, a silent video preview and experimental video-only Resolve XML. Full audio editing and native editor control require separately available, tested tools. Start with one scene; keep a saved plan and next step.",
+        "shortDescription": "Review travel footage and plan cuts for family films",
+        "longDescription": "Turn a folder of travel clips into a scene plan, or ask for a timecoded review of one rough cut. With video and audio access, your agent can follow a reaction, hear a quiet reply and suggest where to cut. Keep the brief and revision notes in your film workspace. Includes local tools for cataloguing, making short review copies and rendering silent shot plans. Viewing models and editor connections are separate.",
         "developerName": "Denis Kortunov",
         "category": "Productivity",
         "capabilities": [
@@ -36,7 +41,8 @@
         "websiteURL": "https://github.com/denyakortunov/family-travel-editor",
         "supportURL": "https://github.com/denyakortunov/family-travel-editor/issues",
         "defaultPrompt": [
-          "Use $family-travel-editor to help me get started: ask about my trip and footage, build a short brief and guide me to the next step."
+          "Use $family-travel-editor to help me get started: ask about my trip and footage, build a short brief and guide me to the next step.",
+          "Use $family-travel-editor to review this clip with sound. Suggest where to start the shot and why. Leave the files unchanged."
         ],
         "brandColor": "#292e38",
         "composerIcon": "./assets/icon.svg",

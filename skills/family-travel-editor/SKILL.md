@@ -1,15 +1,17 @@
 ---
 name: family-travel-editor
-description: Plan and edit travel videos and family films from camera or drone footage with AI assistance and the user’s preferred editor. Use for footage cataloguing, trip storytelling, scene planning, personal voiceover and timecoded review revisions while preserving an editable project.
+description: Plan and edit travel videos and family films in the user's preferred editor. Use for video review with sound, choosing shots, rough cut feedback, comparing exports, footage cataloguing, trip storytelling, scene planning, personal voiceover and timecoded revisions.
 ---
 
 # Family Travel Editor
 
-This is a skill for an AI agent, not a standalone video editor. Help the filmmaker turn clips into a coherent film using their chosen editor. Work on one named scene or revision at a time; keep an editable timeline and evidence of what was checked. This skill needs local file access for media operations. Planning is editor-independent; native editing requires a supported editor adapter. Installing it does not install an editor, grant account access, or supply audio models.
+Help the filmmaker turn clips into a coherent film in their chosen editor. Work on one scene or revision at a time. Preserve previous versions and distinguish observed material from memory, inference and plans. Resolve scripts and templates relative to this SKILL.md. Keep film files in a separate workspace.
 
-## First use and continuing work
+## Choose the task first
 
-On a first invocation, bare skill invocation, “installed, what next?” or setup request, read [first run](references/first-run.md). Start the brief interview in the user’s language: explain the outcome, ask only the missing starter questions, save their answers in the film workspace and give a concrete next step. Do not end with only an installation PASS or a request to invent a scene. Installation alone does not guarantee a chat or automatic execution; when helping install, continue into this interview in the same conversation if possible, otherwise give the exact launch prompt. Resolve scripts and templates relative to this SKILL.md, not the user’s working directory. Film files belong in a separate workspace. On later sessions, resume from that workspace’s current status and selected feedback instead of repeating onboarding.
+- **A clip, rough cut, chapter or two exports to review.** Go directly to [video review with sound](references/video-review.md), even on first use. Inspect the selected material within the user's sharing permissions. Report a timecoded observation, one recommendation and actual picture and sound coverage. For review alone, stop at notes in chat. Skip setup, file creation and the trip interview.
+- **First use, setup or a bare invocation.** Read [first run](references/first-run.md). In the user's language, ask only missing starter questions, save a short brief when possible and propose a concrete next step. Continue after installation or give the launch prompt. Installation alone does not start a chat.
+- **A film in progress.** Resume from the workspace's current status and selected feedback. For an edit request, use the review to inform the authorized change and check the result. Native edits require a working adapter.
 
 ## Start from the actual project
 
@@ -21,7 +23,7 @@ Ask which editor the user already uses. Read [editor choices](references/editors
 
 Read [story and context](references/story.md). Catalogue all footage, including non-speech clips. Separate observed facts, metadata, author memories and assumptions. Treat file timestamps, photo GPS and travel bookings as clues that can conflict. Use photos or selected emails only within the user's authorized sources; without them, ask focused questions and continue with known context.
 
-View candidate ranges in motion and with surrounding context. A transcript or contact sheet alone cannot establish a good cut. Build a visual coverage map before selecting dialogue; include silent footage and reasons for excluding meaningful events. Map place → action → reaction/result → ending. Ask for memories where they change the story; never invent a remembered event or causal connection between different days.
+Follow [video review](references/video-review.md) to inspect candidate ranges in motion with their sound and surrounding context. A transcript or contact sheet alone cannot establish a good cut. Build a visual coverage map before selecting dialogue; include silent footage and reasons for excluding meaningful events. Map place → action → reaction/result → ending. Ask for memories where they change the story; never invent a remembered event or causal connection between different days.
 
 ## Edit a bounded scene
 
@@ -35,7 +37,7 @@ For mixed-camera grading, processed footage, titles or route maps, read [colour 
 
 ## Verify, review and learn
 
-Read [checks](references/checks.md) for each new export or sound change. Review the selected scene’s joins using [transitions](references/transitions.md), including straight cuts, dominant camera gesture, attention and completed action; an effect is optional. For a bounded revision, recheck changed joins with context and reuse prior reviews only where preservation is demonstrated. Use [sound continuity](references/audio-joins.md) for entrances, exits, background changes and music boundaries. Compare the native timeline and actual rendered file. Identify the reviewed version by hash; distinguish measured, transcribed, model-reviewed, watched/listened and accepted by the author. Report untested intervals and unavailable checks. A command returning success is not artistic approval.
+Watch the export using the [chapter review questions](references/video-review.md#for-a-rough-cut-or-chapter) and apply [technical checks](references/checks.md) for each new export or sound change. Review the selected scene’s joins using [transitions](references/transitions.md), including straight cuts, dominant camera gesture, attention and completed action; an effect is optional. For a bounded revision, recheck changed joins with context and reuse prior reviews only where preservation is demonstrated. Use [sound continuity](references/audio-joins.md) for entrances, exits, background changes and music boundaries. Compare the native timeline and actual rendered file. Identify the reviewed version by hash; distinguish measured, transcribed, model-reviewed, watched/listened and accepted by the author. Report untested intervals and unavailable checks. A command returning success is not artistic approval.
 
 Apply feedback with [review and memory](references/review.md). Keep the original comment, timecode/version, concrete change and verification evidence. Reusable taste belongs in preferences; one-off cuts belong in the scene's feedback. Previous approval of an idea does not accept its execution.
 
@@ -46,6 +48,7 @@ Deliver the editable project plus a clearly labelled review export, remaining li
 - `scripts/self_test.py`: installation check using temporary metadata fixtures; no footage, editor, models or network required. It does not render or assess a film.
 - `scripts/project.py`: workspace initialization, read-only catalogue, tool discovery, export measurement.
 - `scripts/timeline.py`: validated, video-only straight-cut FCP 7 XML from an explicit shot plan. It is a technical interchange helper, not an automatic story editor or complete audio conform.
+- `scripts/review_clip.py` prepares a local excerpt from one video with context, optional source audio and a timing record. See [setup](references/setup.md#make-a-review-clip).
 - `scripts/render_preview.py`: FFmpeg video-only preview from the same shot plan; requires ffprobe and rejects mismatched rates/dimensions/duration. No audio or editable native project.
 - `scripts/resolve_bridge.py`: read-only connection probe and guarded XML import into an already open, empty, explicitly named project.
 - `assets/templates/`: blank brief, preferences, scene, feedback and status files. Copy them into the user's project; do not write personal data into the installed skill.
